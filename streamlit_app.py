@@ -51,7 +51,7 @@ if "df" not in st.session_state:
     data = {
         "ID": [f"TICKET-{i}" for i in range(1100, 1000, -1)],
         "Issue": np.random.choice(issue_descriptions, size=100),
-        "Allocated to/Unallocated": np.random.choice(Name, size=100),
+        "Allocated to": np.random.choice(["Yes", "No", "Being Assessed"], size=100),
         "Status": np.random.choice(["Open", "In Progress", "Closed"], size=100),
         "Priority": np.random.choice(["High", "Medium", "Low"], size=100),
         "Date Submitted": [
@@ -86,7 +86,7 @@ if submitted:
             {
                 "ID": f"TICKET-{recent_ticket_number+1}",
                 "Issue": issue,
-                "Allocated to/Unallocated": Allocated,
+                "Allocated to": Allocated,
                 "Status": "Open",
                 "Priority": priority,
                 "Date Submitted": today,
